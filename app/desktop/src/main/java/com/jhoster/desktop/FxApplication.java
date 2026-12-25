@@ -13,6 +13,7 @@ import com.jhoster.desktop.tools.DevModeTool;
 import com.jhoster.desktop.tools.DesktopVersionTool;
 import com.jhoster.desktop.tools.BrandingResourceTool;
 import java.net.URL;
+import com.jhoster.desktop.tools.DesktopThemeTool;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -51,6 +52,7 @@ public final class FxApplication extends Application {
         URL themeUrl = FxApplication.class.getResource(THEME_RESOURCE);
         if (themeUrl != null) {
             scene.getStylesheets().add(themeUrl.toExternalForm());
+            DesktopThemeTool.apply(scene);
         }
     }
 }

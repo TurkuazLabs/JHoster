@@ -16,6 +16,7 @@ import com.jhoster.desktop.tools.BrandingResourceTool;
 import com.jhoster.desktop.tools.DesktopVersionTool;
 import com.jhoster.desktop.tools.DevModeTool;
 import java.net.URL;
+import com.jhoster.desktop.tools.DesktopThemeTool;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import javafx.application.Application;
@@ -215,6 +216,7 @@ public final class LauncherBootstrapApplication extends Application {
         URL themeUrl = LauncherBootstrapApplication.class.getResource(THEME_RESOURCE);
         if (themeUrl != null) {
             scene.getStylesheets().add(themeUrl.toExternalForm());
+            DesktopThemeTool.apply(scene);
         }
     }
 }

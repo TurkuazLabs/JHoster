@@ -32,3 +32,7 @@ Bu surumde eski tek satir buton dizilimi kaldirildi. Launcher artik modern, acik
 ## Not
 
 Bu surum sadece desktop arayuzunu yeniler. Agent endpoint davranislari degismemistir.
+
+## Gorunum
+
+JavaFX desktop ve splash icin JVM secenegi: `-Djhoster.theme=light`, `-Djhoster.theme=dark` veya `-Djhoster.theme=turkuaz`. Varsayilan light; servis/agent ayarlari ve durum renkleri degismez. Agent root web ekraninin kendi Sistem/Acik/Koyu/Turkuaz menusu vardir.
