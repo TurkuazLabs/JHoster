@@ -32,11 +32,77 @@ class HtmlResponseView:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{app_name}</title>
   <style>
+    :root {{
+      --background: #F5F5F7;
+      --surface: #FFFFFF;
+      --surface-muted: #ECECEF;
+      --text: #1D1D1F;
+      --text-muted: #5B5B60;
+      --primary: #005DB8;
+      --on-primary: #FFFFFF;
+      --accent: #0A84FF;
+      --border: #787880;
+      --focus: #0055A5;
+      --success: #166534;
+      --warning: #92400E;
+      --error: #B91C1C;
+      --info: #1D4ED8;
+    }}
+    :root[data-theme="dark"] {{
+      --background: #202020;
+      --surface: #2B2B2B;
+      --surface-muted: #383838;
+      --text: #F5F5F5;
+      --text-muted: #C8C8C8;
+      --primary: #8EC5FF;
+      --on-primary: #101B2A;
+      --accent: #60CDFF;
+      --border: #8C8C8C;
+      --focus: #9BCBFF;
+      --success: #86EFAC;
+      --warning: #FDE68A;
+      --error: #FCA5A5;
+      --info: #93C5FD;
+    }}
+    :root[data-theme="turkuaz"] {{
+      --background: #E9FBF9;
+      --surface: #FFFFFF;
+      --surface-muted: #CCFBF1;
+      --text: #115E59;
+      --text-muted: #475569;
+      --primary: #0F766E;
+      --on-primary: #FFFFFF;
+      --accent: #0D9488;
+      --border: #0F766E;
+      --focus: #115E59;
+      --success: #166534;
+      --warning: #92400E;
+      --error: #B91C1C;
+      --info: #1D4ED8;
+    }}
+    @media (prefers-color-scheme: dark) {{
+      :root:not([data-theme]) {{
+        --background: #202020;
+        --surface: #2B2B2B;
+        --surface-muted: #383838;
+        --text: #F5F5F5;
+        --text-muted: #C8C8C8;
+        --primary: #8EC5FF;
+        --on-primary: #101B2A;
+        --accent: #60CDFF;
+        --border: #8C8C8C;
+        --focus: #9BCBFF;
+        --success: #86EFAC;
+        --warning: #FDE68A;
+        --error: #FCA5A5;
+        --info: #93C5FD;
+      }}
+    }}
     body {{
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #f7f8fb;
-      color: #182033;
+      background: var(--background);
+      color: var(--text);
     }}
     .page {{
       max-width: 900px;
@@ -44,8 +110,8 @@ class HtmlResponseView:
       padding: 0 20px;
     }}
     .card {{
-      background: #ffffff;
-      border: 1px solid #e6e8ef;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 32px;
       box-shadow: 0 16px 40px rgba(24, 32, 51, 0.08);
@@ -65,7 +131,7 @@ class HtmlResponseView:
     }}
     p {{
       line-height: 1.6;
-      color: #495266;
+      color: var(--text-muted);
     }}
     .links {{
       display: flex;
@@ -78,16 +144,18 @@ class HtmlResponseView:
       padding: 12px 16px;
       border-radius: 12px;
       text-decoration: none;
-      background: #182033;
-      color: #ffffff;
+      background: var(--primary);
+      color: var(--on-primary);
       font-weight: 700;
     }}
     a.secondary {{
-      background: #edf0f7;
-      color: #182033;
+      background: var(--surface-muted);
+      color: var(--text);
     }}
+    a:focus-visible, select:focus-visible {{ outline: 2px solid var(--focus); outline-offset: 2px; }}
+    select {{ background: var(--surface); color: var(--text); border: 1px solid var(--border); }}
     code {{
-      background: #edf0f7;
+      background: var(--surface-muted);
       padding: 3px 6px;
       border-radius: 6px;
     }}
@@ -98,6 +166,7 @@ class HtmlResponseView:
     <section class="card">
       <span class="status">{status}</span>
       <h1>{app_name}</h1>
+      <label>Gorunum <select id="theme-mode"><option value="system">Sistem</option><option value="light">Acik</option><option value="dark">Koyu</option><option value="turkuaz">Turkuaz</option></select></label>
       <p>Agent calisiyor. Bu surum component manifestlerini YAML dosyalarindan okuyup guvenli executor ile planlayabilir.</p>
       <p>Version: <strong>{app_version}</strong></p>
       <p>Executor varsayilan olarak <code>dry_run=true</code> modunda calisir.</p>
@@ -109,6 +178,25 @@ class HtmlResponseView:
       </div>
     </section>
   </main>
+  <script>
+    (() => {{
+      const select = document.getElementById('theme-mode');
+      const valid = ['system','light','dark','turkuaz'];
+      function apply(mode) {{
+        if (!valid.includes(mode)) mode = 'system';
+        select.value = mode;
+        if (mode === 'system') delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = mode;
+      }}
+      let saved = 'system';
+      try {{ saved = localStorage.getItem('jhoster.theme') || saved; }} catch (_) {{}}
+      apply(saved);
+      select.addEventListener('change', () => {{
+        apply(select.value);
+        try {{ localStorage.setItem('jhoster.theme',select.value); }} catch (_) {{}}
+      }});
+    }})();
+  </script>
 </body>
 </html>
 """
