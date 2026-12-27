@@ -31,3 +31,7 @@ Bagimli Oldugu Katman: Documentation
 Agent remote actions, paths, permissions, caches and service restarts need explicit contract and safety controls.
 
 Gelecekteki merkezi standart degisiklikleri yalniz kontrollu ayri PR ile alinir.
+
+## Kaynak lisansi
+
+- Proje sahibi tarafindan onaylanan MPL-2.0 kaynak kapsami `LICENSE` ve `LICENSING.md` dosyalarinda tanimlidir. Yeni/degisen kapsamdaki kaynaklarda uygun SPDX bildirimi kullan; mevcut ucuncu taraf ve onceki lisans haklarini koru. Private/Pro, marka, veri veya dis materyali otomatik yeniden lisanslama. Dagitimda exact kaynak, lisans/NOTICE ve paket kanitini dogrula.
