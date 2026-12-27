@@ -329,3 +329,7 @@ Bu surumde ana sol sidebar menu korunmustur. Settings penceresi icinde tab menu 
 - MySQL seciliyse admin sifresi PasswordField ile yalniz request body icin alinir; Desktop loguna yazilmaz.
 - Apply istegi arka plan JavaFX Task uzerinde calisir; progress state ve apply run/step ozeti UI'da gorunur.
 - Apply basarisiz olursa Workflow ekranina gecis sunulur; mevcut web workflow rollback guard korunur.
+
+## Kaynak kod lisansi
+
+TurkuazLabs'in hak sahibi oldugu proje kaynak kodu [MPL-2.0](LICENSE) altindadir. Kaynak kapsami, ucuncu taraf bileşenleri ve marka/Pro sinirlari [LICENSING.md](LICENSING.md) dosyasinda tanimlidir.
